@@ -5,6 +5,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.koftamainee.glucolog.data.xdrip.XdripBackfillWorker
+import com.koftamainee.glucolog.data.xdrip.XdripWatchdog
 import com.koftamainee.glucolog.di.AppContainer
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
@@ -25,6 +26,7 @@ class GlucologApp : Application() {
             container.productRepository.seedBuiltin(this@GlucologApp)
         }
         scheduleXdripBackfill()
+        XdripWatchdog.schedule(this)
         appScope.launch {
             container.backupScheduler.rescheduleIfEnabled()
         }

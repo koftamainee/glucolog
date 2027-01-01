@@ -59,7 +59,7 @@ class XdripBroadcastReceiver : BroadcastReceiver() {
             try {
                 app.container.dayRepository.addGlucose(date, h, mmol, GlucoseSource.XDRIP)
                 app.container.settingsDataStore.setXdripConnected(true)
-                XdripMonitorService.onBgReceived()
+                XdripWatchdog.onBgReceived()
             } finally {
                 pendingResult.finish()
             }
